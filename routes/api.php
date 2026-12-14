@@ -5,12 +5,23 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\IngredientController;
 use App\Http\Controllers\Api\IngredientTypeController;
 use App\Http\Controllers\Api\InventoryController;
+use App\Http\Controllers\Api\Minecraft\ItemController as MinecraftItemController;
+use App\Http\Controllers\Api\Minecraft\RecipeScoreController as MinecraftRecipeScoreController;
 use App\Http\Controllers\Api\ProteinController;
 use App\Http\Controllers\Api\RecipeController;
 use App\Http\Controllers\Api\RecipeStyleController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('login', [AuthController::class, 'login']);
+
+// Minecraft Crafting Planner: public, keeps no user state.
+Route::prefix('minecraft')->group(function () {
+    Route::get('meta', [MinecraftItemController::class, 'meta']);
+    Route::get('items', [MinecraftItemController::class, 'index']);
+    Route::get('items/{item}', [MinecraftItemController::class, 'show']);
+    Route::post('items/{item}/uses', [MinecraftRecipeScoreController::class, 'uses']);
+    Route::post('recipes/buildable', [MinecraftRecipeScoreController::class, 'buildable']);
+});
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('me', [AuthController::class, 'me']);
