@@ -136,6 +136,12 @@ return [
     'extra_purchases/list.php' => ['App\Http\Controllers\Api\Bills\ExtraPurchaseController', 'index'],
     'extra_purchases/update.php' => ['App\Http\Controllers\Api\Bills\ExtraPurchaseController', 'update'],
 
+    // income changes (cu_income_change; feeds Budget Progress)
+    'income_changes/create.php' => ['App\Http\Controllers\Api\Bills\IncomeChangeController', 'store'],
+    'income_changes/delete.php' => ['App\Http\Controllers\Api\Bills\IncomeChangeController', 'destroy'],
+    'income_changes/list.php' => ['App\Http\Controllers\Api\Bills\IncomeChangeController', 'index'],
+    'income_changes/update.php' => ['App\Http\Controllers\Api\Bills\IncomeChangeController', 'update'],
+
     // last time i (api_db ltc_* tables; replaces api.hawleywebdesign.com/last-time for MyBudgetLP)
     'last_time/calendar.php' => ['App\Http\Controllers\Api\Bills\LastTimeController', 'calendar'],
     'last_time/create.php' => ['App\Http\Controllers\Api\Bills\LastTimeController', 'store'],

@@ -5,7 +5,9 @@ namespace Tests\Feature\Minecraft;
 use App\Models\Minecraft\Item;
 use App\Models\Minecraft\Recipe;
 use App\Models\Minecraft\Tag;
+use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /** Runs against the real pgsql database; every change is rolled back. */
@@ -23,6 +25,7 @@ class RecipeApiTest extends TestCase
     {
         parent::setUp();
         config(['minecraft.version' => self::VERSION]);
+        Sanctum::actingAs(User::factory()->make(['id' => 1]));
 
         foreach (['Oak Log', 'Oak Planks', 'Birch Planks', 'Chest', 'Coal', 'Charcoal', 'Stick', 'Torch'] as $name) {
             $id = strtolower(str_replace(' ', '_', $name));
@@ -34,6 +37,17 @@ class RecipeApiTest extends TestCase
         $this->recipe('chest', 'crafting_shaped', 1, [[8, ['oak_planks', 'birch_planks'], $planks->id]]);
         $this->recipe('torch', 'crafting_shaped', 4, [[1, ['coal', 'charcoal']], [1, ['stick']]]);
         $this->recipe('charcoal', 'smelting', 1, [[1, ['oak_log']]]);
+    }
+
+    public function test_every_endpoint_needs_a_login(): void
+    {
+        $this->app['auth']->forgetGuards();
+
+        $this->getJson('/api/minecraft/meta')->assertUnauthorized();
+        $this->getJson('/api/minecraft/items')->assertUnauthorized();
+        $this->getJson('/api/minecraft/items/torch')->assertUnauthorized();
+        $this->postJson('/api/minecraft/items/oak_log/uses', ['inventory' => []])->assertUnauthorized();
+        $this->buildable([])->assertUnauthorized();
     }
 
     public function test_meta(): void
