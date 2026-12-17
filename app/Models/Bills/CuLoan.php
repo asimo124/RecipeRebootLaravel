@@ -18,6 +18,7 @@ class CuLoan extends BillsModel
         'bill_id',
         'can_update_end_date',
         'adjust_disposable_amount',
+        'exclude_from_total_debt',
     ];
 
     protected $casts = [
@@ -31,5 +32,6 @@ class CuLoan extends BillsModel
         'bill_id' => 'integer',
         'can_update_end_date' => 'boolean',
         'adjust_disposable_amount' => 'float',
+        'exclude_from_total_debt' => 'boolean',
     ];
 }
