@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AttributeController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\Gmail\MessageController as GmailMessageController;
 use App\Http\Controllers\Api\IngredientController;
 use App\Http\Controllers\Api\IngredientTypeController;
 use App\Http\Controllers\Api\InventoryController;
@@ -49,5 +50,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('items/{item}', [MinecraftItemController::class, 'show']);
         Route::post('items/{item}/uses', [MinecraftRecipeScoreController::class, 'uses']);
         Route::post('recipes/buildable', [MinecraftRecipeScoreController::class, 'buildable']);
+    });
+
+    // Gmail Backup (gm_* tables, filled by import_mbox.py).
+    Route::prefix('gmail')->group(function () {
+        Route::get('labels', [GmailMessageController::class, 'labels']);
+        Route::post('messages/bulk-delete', [GmailMessageController::class, 'bulkDestroy']);
+        Route::apiResource('messages', GmailMessageController::class)->whereNumber('message');
     });
 });
