@@ -126,6 +126,7 @@ return [
     'expenses/delete.php' => ['App\Http\Controllers\Api\Bills\ExpenseController', 'destroy'],
     'expenses/list.php' => ['App\Http\Controllers\Api\Bills\ExpenseController', 'index'],
     'expenses/update.php' => ['App\Http\Controllers\Api\Bills\ExpenseController', 'update'],
+    'expenses/unmark_later.php' => ['App\Http\Controllers\Api\Bills\ExpenseController', 'updateUnmarkLater'],
     'loadExpensesAppData.php' => ['App\Http\Controllers\Api\Bills\ExpensesAppController', 'show'],
     'syncExpenses.php' => ['App\Http\Controllers\Api\Bills\ExpenseController', 'sync'],
     'updateExpensesAppCollapsed.php' => ['App\Http\Controllers\Api\Bills\ExpensesAppController', 'updateCollapsed'],

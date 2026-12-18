@@ -27,4 +27,8 @@ class ExpenseController extends BillsApiController
     {
         return $this->legacy('expenses/update.php', $request);
     }
+    public function updateUnmarkLater(Request $request): JsonResponse
+    {
+        return $this->legacy('expenses/unmark_later.php', $request);
+    }
 }
